@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Forecast 12M · Simulador Financiero</title>
+<link rel="stylesheet" href="assets/styles.css?v=2026-10-21k">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">RF</div>
+    <div>
+      <h1>Rolling Forecast 12 meses</h1>
+      <p class="sub" id="periodLabel">—</p>
+    </div>
+  </div>
+
+  <nav class="scenarios" role="tablist" aria-label="Escenario">
+    <button class="sc-btn active" data-scenario="base" role="tab">
+      <span class="dot dot-base"></span>Base
+    </button>
+    <button class="sc-btn" data-scenario="optimista" role="tab">
+      <span class="dot dot-opt"></span>Optimista
+    </button>
+    <button class="sc-btn" data-scenario="pesimista" role="tab">
+      <span class="dot dot-pes"></span>Pesimista
+    </button>
+  </nav>
+
+  <div class="actions">
+    <button class="btn btn-panel" id="btnPanel" title="Mostrar u ocultar el panel de supuestos">☰ Supuestos</button>
+    <button class="btn" id="btnReset" title="Restablecer los supuestos estadísticos de este escenario">Restablecer</button>
+    <button class="btn" id="btnSave" title="Descargar la configuración de los 3 escenarios">Guardar JSON</button>
+    <button class="btn" id="btnLoad" title="Cargar una configuración guardada">Cargar</button>
+    <button class="btn btn-primary" id="btnExcel" title="Exportar los 12 meses proyectados a Excel">Exportar Excel</button>
+    <button class="btn" id="btnPdf" title="Descargar el informe ejecutivo en PDF (A4 vertical)">Descargar PDF</button>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ============================ PANEL DE DRIVERS ============================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div>
+        <h2>Supuestos</h2>
+        <p class="hint" id="scenarioHint">—</p>
+      </div>
+      <button class="icon-btn" id="btnCollapse" title="Contraer panel">⟨</button>
+    </div>
+    <div class="sidebar-body" id="driverPanel"><!-- generado por app.js --></div>
+    <div class="sidebar-foot">
+      <button class="btn btn-ghost btn-block" id="btnResetAll">Restablecer los 3 escenarios</button>
+    </div>
+  </aside>
+
+  <!-- ================================ MAIN ================================== -->
+  <main class="main">
+
+    <!-- KPIs -->
+    <section class="kpi-grid" id="kpis"><!-- generado --></section>
+
+    <!-- Alertas -->
+    <section id="alerts" class="alerts"></section>
+
+    <!-- Graficos -->
+    <section class="charts">
+      <article class="card chart-card">
+        <header><h3>Ingresos por ventas</h3><span class="legend-note"><i class="sw sw-real"></i>Real <i class="sw sw-proj"></i>Proyectado</span></header>
+        <div class="chart-box"><canvas id="chRevenue"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header><h3>EBITDA y margen</h3><span class="legend-note" id="ebitdaNote">Base</span></header>
+        <div class="chart-box"><canvas id="chEbitda"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header><h3>Utilidad neta · 3 escenarios</h3></header>
+        <div class="chart-box"><canvas id="chNetIncome"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header><h3>Caja y deuda</h3></header>
+        <div class="chart-box"><canvas id="chCash"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header><h3>Capital de trabajo operativo</h3></header>
+        <div class="chart-box"><canvas id="chWC"></canvas></div>
+      </article>
+
+      <article class="card chart-card">
+        <header><h3>Comparación de escenarios · 12 meses</h3></header>
+        <div class="chart-box"><canvas id="chScenarios"></canvas></div>
+      </article>
+    </section>
+
+    <!-- Tabs de estados -->
+    <section class="card tables-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="eerr">EERR</button>
+        <button class="tab" data-tab="balance">Balance</button>
+        <button class="tab" data-tab="flujo">Flujo de caja</button>
+        <button class="tab" data-tab="escenarios">Escenarios</button>
+        <button class="tab" data-tab="sensibilidad">Sensibilidad</button>
+        <button class="tab" data-tab="kpi">KPI</button>
+        <div class="tabs-right">
+          <div class="seg" id="rangeSeg">
+            <button class="seg-btn active" data-range="fc">12 proyectados</button>
+            <button class="seg-btn" data-range="last">Dic-26 + 12</button>
+            <button class="seg-btn" data-range="all">50m + 12m</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-body" id="tabBody"><!-- generado --></div>
+    </section>
+
+    <footer class="foot">
+      <span>Motor <b id="engineVer">—</b> · datos simulados de práctica · cierre a <b id="lastReal">—</b> · moneda CLP nominal</span>
+      <span>Los valores proyectados son simulaciones sobre datos sintéticos de práctica.</span>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="assets/data.js?v=2026-10-21k"></script>
+<script src="assets/engine.js?v=2026-10-21k"></script>
+<script src="assets/pdf.js?v=2026-10-21k"></script>
+<script src="assets/app.js?v=2026-10-21k"></script>
+</body>
+</html>
